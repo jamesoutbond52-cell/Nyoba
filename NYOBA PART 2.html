@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:10;
+}
+
+.title{
+    font-size:60px;
+    color:white;
+    text-shadow:0 0 20px white;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.desc{
+    margin-top:15px;
+    color:white;
+    font-size:22px;
+    text-shadow:0 0 10px white;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    background:white;
+    color:#ff4081;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Glitter */
+.glitter{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:white;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+    50%{
+        opacity:1;
+        transform:scale(2);
+    }
+}
+
+/* Popup */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.75);
+    z-index:999;
+}
+
+.popup-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    width:450px;
+    max-width:90%;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    animation:popupShow .5s ease;
+}
+
+@keyframes popupShow{
+    from{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(.3);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:30px;
+    cursor:pointer;
+    color:red;
+}
+
+/* Foto */
+.birthday-photo{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:6px solid #ff4081;
+    margin-bottom:15px;
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+    0%{
+        box-shadow:0 0 10px #ff4081;
+    }
+    50%{
+        box-shadow:0 0 40px #ff4081;
+    }
+    100%{
+        box-shadow:0 0 10px #ff4081;
+    }
+}
+
+.popup h2{
+    color:#ff4081;
+    margin-bottom:10px;
+}
+
+.popup p{
+    color:#444;
+    line-height:1.6;
+}
+
+.reward{
+    margin-top:10px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Fireworks */
+#fireworks{
+    position:fixed;
+    top:0;
+    left:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <h1 class="title">🎂 ADA SESUATU BUAT KAMUU 🎉</h1>
+
+    <p class="desc">
+        BURUAN SAYANG PENCET TOMBOL DI BAWAH,<br>
+        👇👇👇
+    </p>
+
+    <button class="btn" onclick="showPopup()">
+        🎁 Buka Hadiah
+    </button>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+
+        <span class="close" onclick="closePopup()">
+            &times;
+        </span>
+
+        <img src="d:\WhatsApp Image 2026-06-16 at 02.48.14.jpeg"
+             alt="Foto Ulang Tahun"
+             class="birthday-photo">
+
+        <h2>🎉 SELAMAT ULANG TAHUN SAYANGKU CINTAKU 🎂</h2>
+
+        <p>
+            Semoga panjang umur, sehat selalu,
+            dimudahkan segala urusan, sukses
+            dalam karier, dan semua impianmu
+            menjadi kenyataan. ✨
+        </p>
+
+       🥳 Selamat YAAA ! Kamu Tambah Tua +1 Tahun HEHEHE Maap Ya aku cuma bisa kasih ini ke kamu  🎂🎊
+
+    </div>
+
+</div>
+
+<script>
+
+/* Glitter */
+for(let i=0;i<200;i++){
+
+    const star=document.createElement("div");
+
+    star.className="glitter";
+
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDelay=Math.random()*2+"s";
+
+    document.body.appendChild(star);
+}
+
+/* Popup */
+function showPopup(){
+    document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+window.onclick=function(e){
+
+    let popup=document.getElementById("popup");
+
+    if(e.target===popup){
+        popup.style.display="none";
+    }
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+class Particle{
+
+    constructor(x,y,color){
+
+        this.x=x;
+        this.y=y;
+        this.color=color;
+
+        this.speedX=(Math.random()-0.5)*8;
+        this.speedY=(Math.random()-0.5)*8;
+
+        this.size=Math.random()*4+2;
+        this.life=100;
+    }
+
+    update(){
+
+        this.x+=this.speedX;
+        this.y+=this.speedY;
+        this.life--;
+        this.size*=0.98;
+    }
+
+    draw(){
+
+        ctx.beginPath();
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle=this.color;
+        ctx.fill();
+    }
+}
+
+function createFirework(){
+
+    const x=Math.random()*canvas.width;
+    const y=Math.random()*canvas.height/2;
+
+    for(let i=0;i<120;i++){
+
+        particles.push(
+            new Particle(
+                x,
+                y,
+                `hsl(${Math.random()*360},100%,60%)`
+            )
+        );
+    }
+}
+
+function animate(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach((p,index)=>{
+
+        p.update();
+        p.draw();
+
+        if(p.life<=0){
+            particles.splice(index,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework,1000);
+
+animate();
+
+window.addEventListener("resize",()=>{
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>
